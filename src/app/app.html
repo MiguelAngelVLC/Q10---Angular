@@ -7,6 +7,7 @@
 <!-- * * * * * * * to get started with your project! * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
+<!-- 
 <style>
   :host {
     --bright-blue: oklch(51.01% 0.274 263.83);
@@ -329,6 +330,7 @@
     </div>
   </div>
 </main>
+ --> 
 
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
@@ -338,5 +340,64 @@
 <!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
+<!-- EJERCICIO 1: Mostrar Personajes de Rick & Morty -->
 
-<router-outlet />
+<h1>Personajes Rick & Morty</h1>
+
+@if (error) {  <!-- El bloque @if se ejecuta automáticamente si la variable error tiene un valor truthy (no es null, undefined, false, 0, "", etc.). -->
+  <div class="aviso-error">
+      <p>{{ error }}</p>
+  </div>
+}
+
+@for (pers of personajes; track pers.id) {  <!-- Le dice a Angular que repita este <div> por cada objeto que exista dentro de la lista (array) llamada personajes. En cada vuelta, el personaje actual se llama pers. En la nueva sintaxis de control de flujo de Angular 17+ (@for), la expresión track es obligatoria. -->
+  <div class="tarjeta">
+      <h2>{{ pers.name }}</h2>
+      <img [src]="pers.image" [alt]="pers.name" width="150">
+      <p>Especie: {{ pers.species }}</p>
+      <p>Estado: {{ pers.status }}</p>
+  </div>
+}@empty {                                   <!-- El bloque @empty se ejecuta automáticamente si el array personajes está vacío ([]) o es null/undefined. -->
+  <div class="aviso-vacio">
+      <p>No se encontraron personajes. ¡Parece que Rick destruyó esta dimensión!</p>
+  </div>
+} 
+
+<hr> 
+
+<!-- EJERCICIO 2: Crear un Post con JSONPlaceholder -->
+
+<h1>Crear Post</h1>
+
+<form (ngSubmit)="crearPost()">
+
+  <label>Título:</label><br>
+  <input [(ngModel)]="title" name="title"><br><br>
+
+  <label>Contenido:</label><br>
+  <textarea [(ngModel)]="body" name="body"></textarea><br><br>
+
+  <button type="submit">Enviar Post</button>
+
+</form>
+
+@if (respuesta) {       <!-- El bloque @if se ejecuta automáticamente si la variable respuesta tiene un valor truthy (no es null, undefined, false, 0, "", etc.). -->
+  <div>
+    <h3>Post creado correctamente</h3>
+    <p>ID devuelto: {{ respuesta.id }}</p>
+  </div>
+} @else {
+  <p>Aún no se ha creado ningún post.</p>
+}
+
+<!-- 
+@if (error) {
+  <div>
+    <h3>Error al crear el post</h3>
+    <p>{{ error }}</p>
+  </div>
+} 
+-->
+
+
+<router-outlet /> 
